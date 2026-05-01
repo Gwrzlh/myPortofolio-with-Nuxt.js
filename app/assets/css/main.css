@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-theme-bg text-theme-main font-body antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-bold text-theme-main leading-tight;
+  }
+}
+
+@layer components {
+  /* Tombol utama */
+  .btn {
+    @apply inline-flex items-center justify-center px-7 py-3 rounded-full font-semibold transition-all duration-200 cursor-pointer text-base;
+  }
+  .btn-primary {
+    @apply bg-theme-accent text-white shadow-accent hover:bg-theme-accent-hover hover:-translate-y-0.5 hover:shadow-accent-hover;
+  }
+  .btn-outline {
+    @apply bg-transparent text-theme-main border-2 border-theme-border hover:border-theme-accent hover:text-theme-accent;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-block px-3 py-1.5 bg-theme-accent-light text-theme-accent rounded-full text-sm font-semibold mb-4;
+  }
+}
