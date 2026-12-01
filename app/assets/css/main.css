@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -7,29 +7,180 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
+    overflow-x: clip;
   }
+
   body {
-    @apply bg-theme-bg text-theme-main font-body antialiased;
+    @apply bg-theme-bg text-theme-main font-body antialiased selection:bg-theme-accent/20 selection:text-theme-main;
+    overflow-x: hidden;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+    padding-bottom: env(safe-area-inset-bottom);
   }
+
+  a, button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
   h1, h2, h3, h4, h5, h6 {
-    @apply font-heading font-bold text-theme-main leading-tight;
+    @apply font-heading font-bold text-theme-main tracking-tight leading-tight;
   }
 }
 
 @layer components {
-  /* Tombol utama */
-  .btn {
-    @apply inline-flex items-center justify-center px-7 py-3 rounded-full font-semibold transition-all duration-200 cursor-pointer text-base;
-  }
-  .btn-primary {
-    @apply bg-theme-accent text-white shadow-accent hover:bg-theme-accent-hover hover:-translate-y-0.5 hover:shadow-accent-hover;
-  }
-  .btn-outline {
-    @apply bg-transparent text-theme-main border-2 border-theme-border hover:border-theme-accent hover:text-theme-accent;
+  /* Apple / iPhone Liquid Glass Surfaces */
+  .ios-glass {
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.34) 48%, rgba(255, 255, 255, 0.56) 100%);
+    backdrop-filter: blur(24px) saturate(195%);
+    -webkit-backdrop-filter: blur(24px) saturate(195%);
+    border: 1px solid rgba(255, 255, 255, 0.88);
+    box-shadow:
+      0 12px 36px -8px rgba(15, 23, 42, 0.09),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+      inset 0 -1px 1px rgba(255, 255, 255, 0.38);
   }
 
-  /* Badge */
-  .badge {
-    @apply inline-block px-3 py-1.5 bg-theme-accent-light text-theme-accent rounded-full text-sm font-semibold mb-4;
+  .ios-glass-strong {
+    background:
+      linear-gradient(145deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.56) 52%, rgba(255, 255, 255, 0.74) 100%);
+    backdrop-filter: blur(30px) saturate(200%);
+    -webkit-backdrop-filter: blur(30px) saturate(200%);
+    border: 1px solid rgba(255, 255, 255, 0.96);
+    box-shadow:
+      0 20px 50px -12px rgba(15, 23, 42, 0.14),
+      inset 0 1.5px 1.5px rgba(255, 255, 255, 0.99),
+      inset 0 -1px 1.5px rgba(255, 255, 255, 0.45);
   }
+
+  .ios-glass-subtle {
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.28) 100%);
+    backdrop-filter: blur(16px) saturate(175%);
+    -webkit-backdrop-filter: blur(16px) saturate(175%);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    box-shadow:
+      0 4px 16px -4px rgba(15, 23, 42, 0.06),
+      inset 0 1px 1px rgba(255, 255, 255, 0.88);
+  }
+
+  /* Sliding / Tactile Liquid Glass Border Button */
+  .liquid-glass-pill {
+    background:
+      linear-gradient(160deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.52) 55%, rgba(255, 255, 255, 0.78) 100%);
+    backdrop-filter: blur(18px) saturate(200%);
+    -webkit-backdrop-filter: blur(18px) saturate(200%);
+    border: 1px solid rgba(255, 255, 255, 0.98);
+    box-shadow:
+      0 6px 18px -4px rgba(15, 23, 42, 0.14),
+      0 1px 3px rgba(15, 23, 42, 0.06),
+      inset 0 1.5px 1px rgba(255, 255, 255, 1),
+      inset 0 -1px 1px rgba(255, 255, 255, 0.5);
+  }
+
+  .ios-glass-dark {
+    background:
+      linear-gradient(145deg, rgba(30, 30, 36, 0.86) 0%, rgba(16, 16, 20, 0.92) 100%);
+    backdrop-filter: blur(26px) saturate(185%);
+    -webkit-backdrop-filter: blur(26px) saturate(185%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow:
+      0 20px 50px -12px rgba(0, 0, 0, 0.35),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.18);
+  }
+
+  /* Tactile iOS Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold transition-all duration-300 cursor-pointer text-sm sm:text-base active:scale-[0.97];
+  }
+
+  .btn-primary {
+    @apply bg-theme-main text-white shadow-[0_8px_20px_-4px_rgba(29,29,31,0.35)] border border-white/15;
+  }
+
+  .btn-accent {
+    @apply bg-theme-accent text-white shadow-accent;
+  }
+
+  .btn-glass {
+    @apply ios-glass text-theme-main;
+  }
+
+  .ios-badge {
+    @apply inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold ios-glass-subtle text-theme-main;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Hover enhancements only on pointer devices (prevents sticky hover on Android touch) */
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    background-color: #000000;
+    transform: translateY(-2px);
+  }
+  .btn-accent:hover {
+    background-color: #E56900;
+    transform: translateY(-2px);
+  }
+  .btn-glass:hover {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.65) 100%);
+    transform: translateY(-2px);
+  }
+}
+
+/* Android GPU performance tuning for mid-range devices */
+@media (max-width: 767px) {
+  .ios-glass {
+    backdrop-filter: blur(16px) saturate(175%);
+    -webkit-backdrop-filter: blur(16px) saturate(175%);
+  }
+  .ios-glass-strong {
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+  }
+}
+
+/* Fallback for older Android WebViews without backdrop-filter */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .ios-glass,
+  .ios-glass-subtle,
+  .liquid-glass-pill {
+    background: rgba(255, 255, 255, 0.9);
+  }
+  .ios-glass-strong {
+    background: rgba(255, 255, 255, 0.96);
+  }
+  .ios-glass-dark {
+    background: rgba(24, 24, 28, 0.96);
+  }
+}
+
+/* Smooth glass scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(110, 110, 115, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(110, 110, 115, 0.45);
 }
