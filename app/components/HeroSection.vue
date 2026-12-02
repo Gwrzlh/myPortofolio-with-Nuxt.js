@@ -14,9 +14,9 @@ const heroStack = ['Laravel', 'Go (Golang)', 'REST API', 'Vue / Nuxt.js']
 
         <h1 class="text-[clamp(2.2rem,5vw,4.1rem)] font-extrabold tracking-tight mb-5 leading-[1.08] text-theme-main">
           Daffa Rizquloh<span class="text-theme-accent">.</span><br />
-          <span class="bg-gradient-to-r from-theme-main via-theme-main to-theme-accent bg-clip-text text-transparent">
+          <!-- <span class="bg-gradient-to-r from-theme-main via-theme-main to-theme-accent bg-clip-text text-transparent">
             Membangun Sistem yang Presisi.
-          </span>
+          </span> -->
         </h1>
 
         <p class="text-base sm:text-lg text-theme-muted max-w-[560px] mx-auto lg:mx-0 mb-8 leading-relaxed">

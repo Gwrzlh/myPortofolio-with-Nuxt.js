@@ -7,7 +7,6 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'id' },
-      title: 'Daffa Rizquloh — Software Engineer & Fullstack Web Developer',
       meta: [
         {
           name: 'viewport',
@@ -16,10 +15,6 @@ export default defineNuxtConfig({
         {
           name: 'theme-color',
           content: '#F4F6FA'
-        },
-        {
-          name: 'description',
-          content: 'Portofolio Daffa Rizquloh, Software Engineer & Fullstack Developer dengan keahlian Laravel, Go, REST API, Vue/Nuxt.js, dan arsitektur sistem.'
         }
       ]
     }

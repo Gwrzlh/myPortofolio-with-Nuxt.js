@@ -1,3 +1,40 @@
+<script setup lang="ts">
+const siteUrl = 'https://daffarizquloh-portofolio.vercel.app'
+const siteTitle = 'Daffa Rizquloh — Software Engineer & Fullstack Web Developer'
+const siteDescription =
+  'Portofolio Daffa Rizquloh, Software Engineer & Fullstack Web Developer dengan keahlian Laravel, Go, REST API, Vue/Nuxt.js, dan arsitektur sistem.'
+const ogImageUrl = `${siteUrl}/portoBenner.png`
+const ogImageAlt = 'Preview Portofolio Daffa Rizquloh — Software Engineer & Fullstack Web Developer'
+
+useHead({
+  link: [
+    { rel: 'canonical', href: siteUrl }
+  ]
+})
+
+useSeoMeta({
+  title: siteTitle,
+  description: siteDescription,
+  ogSiteName: 'Daffa Rizquloh Portfolio',
+  ogLocale: 'id_ID',
+  ogType: 'website',
+  ogUrl: siteUrl,
+  ogTitle: siteTitle,
+  ogDescription: siteDescription,
+  ogImage: ogImageUrl,
+  ogImageSecureUrl: ogImageUrl,
+  ogImageType: 'image/png',
+  ogImageWidth: 1918,
+  ogImageHeight: 879,
+  ogImageAlt,
+  twitterCard: 'summary_large_image',
+  twitterTitle: siteTitle,
+  twitterDescription: siteDescription,
+  twitterImage: ogImageUrl,
+  twitterImageAlt: ogImageAlt,
+})
+</script>
+
 <template>
   <div class="relative flex flex-col min-h-[100svh] overflow-x-clip">
     <!-- Ambient iOS Liquid Glass Backdrop Orbs (GPU-friendly blur scaling for Android) -->
